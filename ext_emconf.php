@@ -3,13 +3,14 @@
 /**
  * Extension Manager/Repository config file for ext "liszt_portal".
  */
+$_EXTKEY = 'liszt_web';
 $EM_CONF[$_EXTKEY] = [
     'title' => 'liszt-web',
     'description' => 'Sitepackage for liszt-portal.de',
     'category' => 'templates',
     'constraints' => [
         'depends' => [
-            'vite-asset-collector' => '1.9.0-1.9.9',
+            'vite-asset-collector' => '1.18.0-1.99.99',
         ],
         'conflicts' => [
         ],

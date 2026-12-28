@@ -4,17 +4,12 @@ declare(strict_types=1);
 
 namespace Slub\LisztWeb\ViewHelpers;
 
-use Illuminate\Support\Collection;
-use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
-use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
-use TYPO3Fluid\Fluid\Core\ViewHelper\Traits\CompileWithRenderStatic;
-use TYPO3\CMS\ContentBlocks\DataProcessing\ContentBlockData;
 use TYPO3\CMS\Core\Pagination\ArrayPaginator;
+use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 final class NewsPaginatorViewHelper extends AbstractViewHelper
 {
-    use CompileWithRenderStatic;
-    const ITEMS_PER_PAGE = 10;
+    public const ITEMS_PER_PAGE = 10;
 
     public function initializeArguments(): void
     {
@@ -22,14 +17,11 @@ final class NewsPaginatorViewHelper extends AbstractViewHelper
         $this->registerArgument('currentPage', 'integer', 'The current page', true);
     }
 
-    public static function renderStatic(
-        array $arguments,
-        \Closure $renderChildrenClosure,
-        RenderingContextInterface $renderingContext,
-    ): ArrayPaginator {
+    public function render(): ArrayPaginator
+    {
         return new ArrayPaginator(
-            $arguments['newsPages'],
-            $arguments['currentPage'],
+            $this->arguments['newsPages'],
+            $this->arguments['currentPage'],
             self::ITEMS_PER_PAGE
         );
     }

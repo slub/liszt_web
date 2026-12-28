@@ -5,51 +5,44 @@ declare(strict_types=1);
 namespace Slub\LisztWeb\ViewHelpers;
 
 use Illuminate\Support\Collection;
-use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
-use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
-use TYPO3Fluid\Fluid\Core\ViewHelper\Traits\CompileWithRenderStatic;
 use TYPO3\CMS\ContentBlocks\DataProcessing\ContentBlockData;
+use TYPO3\CMS\Core\Domain\RecordInterface;
+use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 // Todo: use language files
 
 final class ListCategoriesHeadlineViewHelper extends AbstractViewHelper
 {
-    use CompileWithRenderStatic;
-
     protected $escapeOutput = false;
-
 
     public function initializeArguments(): void
     {
         $this->registerArgument('list', 'mixed', 'The array with categories (array, int and not exist is possible', true);
     }
 
-    public static function renderStatic(
-        array                     $arguments,
-        \Closure                  $renderChildrenClosure,
-        RenderingContextInterface $renderingContext,
-    ): string
+    public function render(): string
     {
-
-        if (!is_array($arguments['list'])) {
-            return self::getHTMLTag("Aktuelles");
+        // Content Blocks 1.x relation fields resolve to a collection/iterable of records
+        $list = $this->arguments['list'];
+        if ($list instanceof \Traversable) {
+            $list = iterator_to_array($list);
         }
 
-
-        if (count($arguments['list']) === 1) {
-            return self::getHTMLTag('Mehr aus dem Bereich ' . self::getTitle($arguments['list'][0]));
+        if (!is_array($list) || count($list) === 0) {
+            return self::getHTMLTag('Aktuelles');
         }
 
-        if (count($arguments['list']) > 1) {
-            return self::getHTMLTag('Mehr aus den Bereichen ' . self::getTitleList($arguments['list']));
+        if (count($list) === 1) {
+            return self::getHTMLTag('Mehr aus dem Bereich ' . self::getTitle(reset($list)));
         }
 
-        return self::getHTMLTag("Aktuelles");
-
+        return self::getHTMLTag('Mehr aus den Bereichen ' . self::getTitleList($list));
     }
 
-
-    private static function getTitleList($list): string
+    /**
+     * @param array<mixed> $list
+     */
+    private static function getTitleList(array $list): string
     {
         return Collection::wrap($list)->
         map(function ($category) {
@@ -58,9 +51,18 @@ final class ListCategoriesHeadlineViewHelper extends AbstractViewHelper
         join(', ', ' und ');
     }
 
-    private static function getTitle(ContentBlockData $category): string
+    private static function getTitle(mixed $category): string
     {
-        return $category->title;
+        if ($category instanceof ContentBlockData || $category instanceof RecordInterface) {
+            return (string)($category->has('title') ? $category->get('title') : '');
+        }
+        if (is_array($category)) {
+            return (string)($category['title'] ?? '');
+        }
+        if (is_object($category)) {
+            return (string)($category->title ?? '');
+        }
+        return '';
     }
 
     private static function getHTMLTag(string $title): string

@@ -22,10 +22,12 @@ page {
     siteDistribution.stripFromSelectionName = inline-labels.
   }
 
+  // TYPO3 v13 note: page.bodyTagCObject is still supported (page.bodyTag has no stdWrap
+  // in 13.4), but the old TSFE data source is replaced by the page record data source.
   bodyTagCObject = COA
   bodyTagCObject {
     10 = TEXT
-    10.data = TSFE:id
+    10.data = page:uid
     10.noTrimWrap = | id="p|"|
     20 =< lib.page.class
     20.stdWrap.noTrimWrap = | class="|"|

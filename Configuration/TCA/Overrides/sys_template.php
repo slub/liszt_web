@@ -8,11 +8,10 @@ defined('TYPO3') or die();
     'Liszt-Web'
 );
 
-
 // image crop variants,
 // it's not possible to add general defaults without overwrite the existing defaults
 // https://stackoverflow.com/questions/77247352/extend-cropvariants-from-sitepackage
-call_user_func(function() {
+call_user_func(function () {
     $GLOBALS['TCA']['sys_file_reference']['columns']['crop'] = [
         'config' => [
             'type' => 'imageManipulation',
@@ -54,7 +53,7 @@ call_user_func(function() {
                     'allowedAspectRatios' => [
                         '100:60' => [
                             'title' => 'Liszt Teamfoto',
-                            'value' => 100 / 60
+                            'value' => 100 / 60,
                         ],
                     ],
                     'selectedRatio' => '168:100',

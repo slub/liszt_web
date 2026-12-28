@@ -1,0 +1,27 @@
+name: slub/image
+typeName: slub_image
+group: liszt_portal
+prefixFields: true
+prefixType: full
+basics:
+  - TYPO3/Links
+  - TYPO3/Appearance
+
+fields:
+  - identifier: image
+    type: File
+    allowed: common-image-types
+    label: 'Bild'
+    minitems: 1
+  - identifier: caption
+    type: Text
+    label: 'Bildunterschrift (optional)'
+  - identifier: link
+    type: Link
+    label: 'Link (optional, dann keine Lightbox)'
+  - identifier: lightbox
+    type: Checkbox
+    label: 'Bild vergrößerbar? (Lightbox)'
+    items:
+      - label: 'Ja'
+

@@ -1,0 +1,34 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
+    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    xmlns:i="http://typo3.org/ns/Quellenform/Iconpack/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Preview"/>
+<f:section name="Content">
+    <div class="row">
+        <div class="col-3">
+            <f:if condition="{data.image.0}">
+            <f:image image="{data.image.0}" width="800" loading="lazy"/>
+            </f:if>
+        </div>
+        <div class="col-9">
+
+            <f:transform.html>{data.text}</f:transform.html>
+            <f:if condition="{data.link.url}">
+               Link: {data.link.url}
+            </f:if>
+            <f:if condition="{data.grayBackground}==1">
+               <br />Hintergrund: hellgrau
+            </f:if>
+        </div>
+
+    </div>
+</f:section>
+
+
+
+
+
